@@ -1,0 +1,7 @@
+{
+  "bundle": "t004_ch5_sql",
+  "source_file": "ch5_sql/chapter5_sql.sas",
+  "source_blob_sha": "0029c76ecd4d3032c64e995519085bb35d402085",
+  "source_commit": "2d0f10b",
+  "notes": "Chapter 5 PROC SQL examples up to the view and DESCRIBE steps; LIBNAME points at the working directory."
+}

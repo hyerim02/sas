@@ -1,0 +1,154 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* ex 3.8 */
+4
+5          DATA dept;
+6              INPUT name $10. bdate DATE7. +1 hired MMDDYY8.;
+7              hiredate=hired+(365.25*3);
+8              hireqtr=QTR(hiredate);
+9              IF hired>'01jan94'D THEN new='YES';
+10             FORMAT bdate MMDDYY8. hired YYMMDD8. hiredate WEEKDATE17.;
+11         CARDS;
+16         ;
+17         RUN;
+NOTE: DATA WORK.DEPT
+
+NOTE: Processing inline DATALINES (4 lines)
+
+NOTE: The data set WORK.DEPT has 4 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+18
+19         PROC PRINT DATA=dept;
+20         RUN;
+NOTE: PROC PRINT data=WORK.DEPT
+
+NOTE: PROC PRINT completed: 4 observations printed, 6 variables
+21
+22         /* Date Function */
+23
+24         DATA mdyexam1;
+25                 INPUT mon day year;
+26                 date=MDY(mon,day,year);
+27                 FORMAT date YYMMDD8.;
+28         CARDS;
+31         ;
+NOTE: DATA WORK.MDYEXAM1
+
+NOTE: Processing inline DATALINES (2 lines)
+
+NOTE: The data set WORK.MDYEXAM1 has 2 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+32         PROC PRINT; RUN;
+NOTE: PROC PRINT data=WORK.MDYEXAM1
+
+NOTE: PROC PRINT completed: 2 observations printed, 4 variables
+33
+34         DATA mdyex;
+35             INPUT mon day year;
+36             newdate=MDY(mon,day,year);
+37             FORMAT newdate YYMMDD10.;
+38         CARDS;
+41         ;
+NOTE: DATA WORK.MDYEX
+
+NOTE: Processing inline DATALINES (2 lines)
+
+NOTE: The data set WORK.MDYEX has 2 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+42         PROC PRINT; RUN;
+NOTE: PROC PRINT data=WORK.MDYEX
+
+NOTE: PROC PRINT completed: 2 observations printed, 4 variables
+43
+44         /* ex 3.12 */
+45
+46         DATA intnxex1;
+47             date2=INTNX('MONTH','05JAN2000'D,10);
+48             date3=INTNX('YEAR',date2,1);
+49             FORMAT date2 date3 YYMMDD10.;
+50         RUN;
+NOTE: DATA WORK.INTNXEX1
+
+
+NOTE: The data set WORK.INTNXEX1 has 1 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+51         PROC PRINT; RUN;
+NOTE: PROC PRINT data=WORK.INTNXEX1
+
+NOTE: PROC PRINT completed: 1 observations printed, 2 variables
+52
+53
+54         /* p. 71 */
+55
+56         DATA intnxex2;
+57             date1=INTNX('YEAR' ,'18MAR96'D, 2);
+58             date2=INTNX('YEAR' ,'18JAN98'D, 0);
+59             date3=INTNX('MONTH','21FEB98'D,-1);
+60             date4=INTNX('MONTH','31DEC97'D, 1);
+61             FORMAT date1-date4 YYMMDD6.;
+62         RUN;
+NOTE: DATA WORK.INTNXEX2
+
+
+NOTE: The data set WORK.INTNXEX2 has 1 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+63         PROC PRINT; RUN;
+NOTE: PROC PRINT data=WORK.INTNXEX2
+
+NOTE: PROC PRINT completed: 1 observations printed, 4 variables
+64
+65         /* ex 3.13 */
+66
+67         DATA intnxex3;
+68             INPUT sales;
+69             date=INTNX('MONTH','01JAN2001'D,_N_-1);
+70             FORMAT date YYMON7.;
+71         CARDS;
+75         ;
+76         RUN;
+NOTE: DATA WORK.INTNXEX3
+
+NOTE: Processing inline DATALINES (3 lines)
+
+NOTE: The data set WORK.INTNXEX3 has 3 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+77         PROC PRINT; RUN;
+NOTE: PROC PRINT data=WORK.INTNXEX3
+
+NOTE: PROC PRINT completed: 3 observations printed, 2 variables
+78
+79
+80         /* ex 3.14 */
+81
+82         DATA formatex;
+83             INPUT id  @8 saled yymmdd6. @15 asd yymmdd6. @23 ascost;
+84             diff=asd-saled;
+85             FORMAT saled asd yymmdd8.;
+86         CARDS;
+91         ;
+92         RUN;
+NOTE: DATA WORK.FORMATEX
+
+NOTE: Processing inline DATALINES (4 lines)
+
+NOTE: The data set WORK.FORMATEX has 4 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+93         PROC PRINT; RUN;
+NOTE: PROC PRINT data=WORK.FORMATEX
+
+NOTE: PROC PRINT completed: 4 observations printed, 5 variables

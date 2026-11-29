@@ -1,0 +1,333 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* 예 1.1 */
+4          DATA one;
+5          INFILE CARDS DLM='&$*,';
+6          INPUT a b c;
+7          CARDS;
+11         ;
+12         RUN;
+NOTE: DATA WORK.ONE
+
+NOTE: Processing inline DATALINES (3 lines)
+
+NOTE: The data set WORK.ONE has 3 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+13
+14         /* 예 1.2 */
+15         DATA scores;
+16         INFILE CARDS DLM=',';
+17         INPUT test1 test2 test3;
+18         CARDS;
+22         ;
+23         RUN;
+NOTE: DATA WORK.SCORES
+
+NOTE: Processing inline DATALINES (3 lines)
+NOTE: Jenner went to a new line when the INPUT statement reached past the end of a line.
+
+NOTE: The data set WORK.SCORES has 2 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+24
+25         DATA scores1;
+26         INFILE CARDS DSD;
+27         INPUT test1 test2 test3;
+28         CARDS;
+32         ;
+33         RUN;
+NOTE: DATA WORK.SCORES1
+
+NOTE: Processing inline DATALINES (3 lines)
+
+NOTE: The data set WORK.SCORES1 has 3 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+34
+35         DATA topics;
+36         INFILE CARDS DSD;
+37         INPUT speaker : $15. title : $40. location & $10.;
+38         CARDS;
+42         ;
+43         RUN;
+NOTE: DATA WORK.TOPICS
+
+NOTE: Processing inline DATALINES (3 lines)
+
+NOTE: The data set WORK.TOPICS has 3 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+44
+45         /* 예 1.4 */
+46
+47         DATA one;
+48         INFILE CARDS;
+49         INPUT a b c;
+50         CARDS;
+56         ;
+57         RUN;
+NOTE: DATA WORK.ONE
+
+NOTE: Processing inline DATALINES (5 lines)
+NOTE: Jenner went to a new line when the INPUT statement reached past the end of a line.
+
+NOTE: The data set WORK.ONE has 4 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+58
+59         DATA one;
+60         INFILE CARDS MISSOVER;
+61         INPUT a b c;
+62         CARDS;
+68         ;
+69         RUN;
+NOTE: DATA WORK.ONE
+
+NOTE: Processing inline DATALINES (5 lines)
+
+NOTE: The data set WORK.ONE has 5 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+70
+71         /* 예 1.7 */
+72
+73         DATA one;
+74         LENGTH name $8 class $7;
+75         INPUT name $ class $;
+76         CARDS;
+87         ;
+88         RUN;
+NOTE: DATA WORK.ONE
+
+NOTE: Processing inline DATALINES (10 lines)
+
+NOTE: The data set WORK.ONE has 10 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+89
+90         PROC SORT DATA=one;
+91         BY name;
+92         RUN;
+NOTE: PROC SORT data=WORK.ONE
+
+NOTE: There were 10 observations read from the data set WORK.ONE.
+NOTE: The data set WORK.ONE has 10 observations and 2 variables.
+NOTE: PROC SORT statement used.
+93
+94         DATA two;
+95         RETAIN oldname;
+96         SET one;
+97         IF name=oldname THEN DELETE;
+98         oldname=name;
+99         DROP oldname;
+100        RUN;
+NOTE: DATA WORK.TWO
+
+NOTE: Character values have been converted to numeric values at the places given by: (Line):(Column).
+      97:4   98:9
+NOTE: Invalid numeric data, name='H.C.KANG' , at line 97 column 4.
+oldname=. name=H.C.KANG class=CHEM101 _ERROR_=1 _N_=1
+NOTE: Invalid numeric data, name='H.C.KANG' , at line 97 column 4.
+oldname=. name=H.C.KANG class=MATH102 _ERROR_=1 _N_=2
+NOTE: Invalid numeric data, name='H.C.KANG' , at line 97 column 4.
+oldname=. name=H.C.KANG class=MATH102 _ERROR_=1 _N_=3
+NOTE: Invalid numeric data, name='K.J.AHAN' , at line 97 column 4.
+oldname=. name=K.J.AHAN class=CHEM101 _ERROR_=1 _N_=4
+NOTE: Invalid numeric data, name='K.J.AHAN' , at line 97 column 4.
+oldname=. name=K.J.AHAN class=CHEM101 _ERROR_=1 _N_=5
+NOTE: Invalid numeric data, name='S.H.JUN' , at line 97 column 4.
+oldname=. name=S.H.JUN class=MATH102 _ERROR_=1 _N_=6
+NOTE: Invalid numeric data, name='S.H.JUN' , at line 97 column 4.
+oldname=. name=S.H.JUN class=ENGE201 _ERROR_=1 _N_=7
+NOTE: Invalid numeric data, name='S.H.JUN' , at line 97 column 4.
+oldname=. name=S.H.JUN class=CHEM101 _ERROR_=1 _N_=8
+NOTE: Invalid numeric data, name='Y.C.JUNG' , at line 97 column 4.
+oldname=. name=Y.C.JUNG class=ENGL201 _ERROR_=1 _N_=9
+NOTE: Invalid numeric data, name='Y.C.JUNG' , at line 97 column 4.
+oldname=. name=Y.C.JUNG class=ENGL201 _ERROR_=1 _N_=10
+
+NOTE: There were 10 observations read from the data set WORK.ONE.
+NOTE: The data set WORK.TWO has 0 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+101
+102
+103        /* 예 1.8 */
+104
+105        DATA one;
+106        RETAIN y 0;
+107        INPUT x @@;
+108        y=0.2*x+0.8*y;
+109        CARDS;
+111        ;
+112        RUN;
+NOTE: DATA WORK.ONE
+
+NOTE: Processing inline DATALINES (1 lines)
+
+NOTE: The data set WORK.ONE has 5 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+113
+114
+115        /* 예 1.9 */
+116
+117        DATA one;
+118        INPUT x1 x2 x3;
+119        RETAIN k 0;
+120        IF NMISS(OF x1-x3)>0 THEN k=k+1;
+121        CARDS;
+127        ;
+128        RUN;
+NOTE: DATA WORK.ONE
+
+NOTE: Processing inline DATALINES (5 lines)
+
+NOTE: The data set WORK.ONE has 5 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+129
+130        DATA one;
+131        INPUT x1 x2 x3;
+132        IF NMISS(OF x1-x3)>0 THEN k+1;
+133        CARDS;
+139        ;
+140        RUN;
+NOTE: DATA WORK.ONE
+
+NOTE: Processing inline DATALINES (5 lines)
+
+NOTE: The data set WORK.ONE has 5 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+141
+142
+143        /* 예 1.10 */
+144
+145        DATA one;
+146        INPUT a1-a5;
+147        CARDS;
+153        ;
+154        RUN;
+NOTE: DATA WORK.ONE
+
+NOTE: Processing inline DATALINES (5 lines)
+
+NOTE: The data set WORK.ONE has 5 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+155
+156        DATA two;
+157        SET one;
+158        ARRAY k[*] a1-a5;
+159        DO i=1 TO 5;
+160        IF k[i]=. THEN DELETE;
+161        END;
+162        DROP i;
+163        RUN;
+NOTE: DATA WORK.TWO
+
+
+NOTE: There were 5 observations read from the data set WORK.ONE.
+NOTE: The data set WORK.TWO has 3 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+164
+165
+166        /* 예 1.11 */
+167
+168        DATA one;
+169        INPUT a1b1-a1b5 a2b1-a2b5;
+170        CARDS;
+173        ;
+174        RUN;
+NOTE: DATA WORK.ONE
+
+NOTE: Processing inline DATALINES (2 lines)
+
+NOTE: The data set WORK.ONE has 2 observations and 10 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+175
+176        DATA two;
+177        FORMAT c1-c5 5.3;
+178        ARRAY k1[2,5] a1b1-a1b5 a2b1-a2b5;
+179        ARRAY k2[5] c1-c5;
+180        SET one;
+181        DO j=1 TO DIM2(k1);
+182           k2[j]=k1[1,j]/k1[2,j];
+183        END;
+184        dim1_k1=DIM1(k1); dim2_k1=DIM2(k1); dim_k2=DIM(k2);
+185        DROP j;
+186        RUN;
+NOTE: DATA WORK.TWO
+
+
+NOTE: There were 2 observations read from the data set WORK.ONE.
+NOTE: The data set WORK.TWO has 2 observations and 18 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+187
+188
+189        /* 예 1.12 */
+190
+191        DATA one;
+192        ARRAY names[*] $ n1-n9;
+193        ARRAY caps[*] $ c1-c9;
+194        INPUT names[*];
+195        DO i=1 TO 9;
+196           caps[i]=UPCASE(names[i]);
+197        END;
+198        DROP i;
+199        CARDS;
+201        ;
+202        RUN;
+NOTE: DATA WORK.ONE
+
+NOTE: Processing inline DATALINES (1 lines)
+
+NOTE: The data set WORK.ONE has 1 observations and 18 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+203
+204
+205        /* 예 1.13 */
+206
+207        DATA one(DROP=i);
+208        ARRAY test[3] _TEMPORARY_ (90 80 70);
+209        ARRAY score[3] s1-s3;
+210        INPUT id score[*];
+211        DO i=1 to 3;
+212        IF score[i]>=test[i] THEN
+213        DO; newscore=score[i]; output;
+214        END;
+215        END;
+216        CARDS;
+219        ;
+220        RUN;
+NOTE: DATA WORK.ONE
+
+NOTE: Processing inline DATALINES (2 lines)
+
+NOTE: The data set WORK.ONE has 4 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds

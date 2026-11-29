@@ -1,0 +1,508 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* sql.kbl1 */
+4          LIBNAME sql '.';
+NOTE: Library SQL assigned path=..
+5
+6          DATA sql.kbl1;
+7              LENGTH team $ 8 name $ 12;
+8          	INPUT team $ name $ posi $ backn score freeth freetry reb assist foul time@@;
+9          	CARDS;
+22         ;
+23         RUN;
+NOTE: DATA SQL.KBL1
+
+NOTE: Processing inline DATALINES (12 lines)
+
+NOTE: The data set SQL.KBL1 has 12 observations and 11 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+24
+25         /* sql.kbl2 */
+26         DATA sql.kbl2;
+27             LENGTH  name $ 12;
+28         	INPUT name $ backn suc2p try2p suc3p try3p @@;
+29         	CARDS;
+42         ;
+43         RUN;
+NOTE: DATA SQL.KBL2
+
+NOTE: Processing inline DATALINES (12 lines)
+
+NOTE: The data set SQL.KBL2 has 12 observations and 6 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+44
+45         /* sql.kbl3 */
+46         DATA sql.kbl3;
+47             LENGTH team $ 8 name $ 12;
+48         	INPUT team $ name $ posi $ backnum score freeth freetry reb assist foul time;
+49         	CARDS;
+62         ;
+63         RUN;
+NOTE: DATA SQL.KBL3
+
+NOTE: Processing inline DATALINES (12 lines)
+
+NOTE: The data set SQL.KBL3 has 12 observations and 11 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+64
+65         /* p. 123 */
+66         PROC SQL;
+67         	SELECT team, SUM(score) AS totscore FROM sql.kbl1
+68         	WHERE posi='G'
+69         	GROUP BY team
+70         	ORDER BY totscore;
+71         RUN;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+72
+73         PROC SUMMARY DATA=sql.kbl1;
+74         	WHERE posi='G';
+75         	CLASS team;
+76         	VAR score;
+77         	OUTPUT OUT=sumscore SUM=totscore;
+78         RUN;
+NOTE: PROC SUMMARY
+NOTE: Output dataset WORK.SUMSCORE has 5 observations and 4 variables.
+NOTE: PROC SUMMARY statement used.
+79         PROC SORT DATA=sumscore;
+80         	BY totscore;
+81         RUN;
+NOTE: PROC SORT data=WORK.SUMSCORE
+
+NOTE: There were 5 observations read from the data set WORK.SUMSCORE.
+NOTE: The data set WORK.SUMSCORE has 5 observations and 4 variables.
+NOTE: PROC SORT statement used.
+82
+83         PROC PRINT DATA=sumscore NOOBS;
+84         	VAR team totscore;
+85         	WHERE _type_=1;
+86         RUN;
+NOTE: PROC PRINT data=WORK.SUMSCORE
+
+NOTE: PROC PRINT completed: 4 observations printed, 2 variables
+87
+88         /* ex 5.1 */
+89         PROC SQL;
+90         	SELECT * FROM sql.kbl1;
+91         RUN;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+92
+93         PROC SQL;
+94         	SELECT team, posi
+95         	FROM sql.kbl1;
+96         RUN;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+97
+98         /* ex 5.2 */
+99         PROC SQL;
+100        	SELECT DISTINCT team, posi FROM sql.kbl1;
+101        RUN;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+102
+103        /* ex 5.3 */
+104        TITLE '자유투 성공률';
+105        PROC SQL;
+106        	SELECT name, freeth, (freeth/freetry)*100 AS percent
+107        	FROM sql.kbl1;
+108        RUN;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+109
+110        /* ex 5.4 */
+111        TITLE '자유투 성공률이 낮은 선수';
+112        PROC SQL;
+113        	SELECT name, freeth, (freeth/freetry)*100 AS percent,
+114        	CASE
+115        	WHEN CALCULATED percent<60 THEN '****'
+116        	ELSE '  '
+117        	END
+118        	FROM sql.kbl1;
+119        RUN;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+120
+121        /* ex 5.5 */
+122        PROC SQL;
+123        	SELECT name, freeth, (freeth/freetry)*100 AS percent
+124        	FORMAT=4.1 LABEL='백분율'
+125        	FROM sql.kbl1;
+126        RUN;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+127
+128        /* ex 5.6 */
+129        TITLE '포지션별 득점 순위';
+130        PROC SQL;
+131        	SELECT name, posi, score FROM sql.kbl1
+132        	ORDER BY posi, score;
+133        RUN;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+134
+135        /* ex 5.7 */
+136        PROC SQL;
+137        	SELECT AVG(freeth/freetry*100) AS avgper
+138        	FORMAT=4.1 LABEL='평균 자유투 성공률 '
+139        	FROM sql.kbl1;
+140        RUN;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+141        PROC SQL;
+142        	SELECT COUNT(*) LABEL='행의 수' FROM sql.kbl1;
+143        RUN;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+144        PROC SQL;
+145        	SELECT MIN(score) LABEL='최하 득점', MAX(score) LABEL='최고 득점' FROM sql.kbl1;
+146        RUN;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+147        PROC SQL;
+148        	SELECT SUM(score) LABEL='총득점' FROM sql.kbl1;
+149        RUN;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+150
+151        /* ex 5.8 */
+152        PROC SQL;
+153        	TITLE '포지션별 자유투 성공률';
+154        	SELECT posi, AVG(freeth/freetry*100) AS avgper
+155        	FORMAT=4.1 LABEL='평균 자유투 성공률'
+156        	FROM sql.kbl1
+157        	GROUP BY posi;
+158        RUN;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+159        PROC SQL;
+160        	TITLE '포지션별 선수 수';
+161        	SELECT posi, count(posi) FROM sql.kbl1
+162        	GROUP BY posi;
+163        RUN;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+164
+165        /* ex 5.9 */
+166        PROC SQL;
+167        	TITLE '자유투 성공률이 높은 팀';
+168        	SELECT team, avg(freeth/freetry*100) AS avgper
+169        	FORMAT=4.1 LABEL=' 자유투 성공률'
+170        	FROM sql.kbl1
+171        	GROUP BY team
+172        	HAVING avgper>70;
+173        RUN;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+174
+175        PROC SQL;
+176        	TITLE '가드의 자유투 성공률';
+177        	SELECT posi, name, freeth/freetry*100 AS per
+178        	FORMAT=4.1 LABEL='자유투 성공률'
+179        	FROM sql.kbl1
+180        	WHERE posi='G'
+181        	ORDER BY per;
+182        RUN;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+183
+184        PROC SQL;
+185        	TITLE '가드의 평균 자유투 성공률이 높은 팀';
+186        	SELECT team, avg(freeth/freetry*100) AS avgper
+187        	FORMAT=4.1 LABEL=' 자유투 성공률'
+188        	FROM sql.kbl1
+189        	WHERE posi='G'
+190        	GROUP BY team
+191        	HAVING avgper>70;
+192        RUN;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+193
+194        /* ex 5.10 */
+195        PROC SQL;
+196        	TITLE '두 경기에 모두 출전한 선수';
+197        	SELECT name FROM sql.kbl1
+198        	INTERSECT
+199        	SELECT name FROM sql.kbl3;
+200        RUN;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+201
+202        PROC SQL;
+203        	TITLE '12월 경기에만 출전한 선수';
+204        	SELECT team, name FROM sql.kbl1
+205        	EXCEPT
+206        	SELECT team, name FROM sql.kbl3;
+207        RUN;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+208
+209        PROC SQL;
+210        	TITLE '나래팀 출전 선수';
+211        	SELECT team, name FROM sql.kbl1
+212        	WHERE team='나래'
+213        	UNION
+214        	SELECT team, name FROM sql.kbl3
+215        	WHERE team='나래';
+216        RUN;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+217
+218        /* ex 5.11 */
+219        PROC SQL;
+220        	TITLE '두 경기의 평균 득점';
+221        	SELECT '12월 경기:', avg(score) FORMAT=5.2 LABEL='평균 득점'
+222        	FROM sql.kbl1
+223        	UNION
+224        	SELECT '2월 경기:', avg(score) FORMAT=5.2 LABEL='평균 득점'
+225        	FROM sql.kbl3;
+226        RUN;
+NOTE: PROC SQL 
+
+NOTE: PROC SQL statement used.
+227
+228        /* ex 5.12 */
+229        PROC SQL;
+230        	CREATE TABLE sql.fthrow AS SELECT posi, avg(freeth/freetry*100) AS avgper
+231        	FORMAT=4.1 LABEL='자유투 성공률'
+232        	FROM sql.kbl1
+233        	GROUP BY posi;
+234        	SELECT * from sql.fthrow;
+235        RUN;
+NOTE: PROC SQL 
+
+NOTE: Table SQL.FTHROW created.
+NOTE: PROC SQL statement used.
+236
+237        /* ex 5.13 */
+238        PROC SQL;
+239        	CREATE TABLE sql.score AS SELECT team, name, posi, score
+240        	FROM sql.kbl1
+241        	WHERE posi='G';
+242        	SELECT * FROM sql.score;
+243        RUN;
+NOTE: PROC SQL 
+
+NOTE: Table SQL.SCORE created.
+NOTE: PROC SQL statement used.
+244
+245        PROC SQL;
+246        	INSERT INTO sql.score
+247        	SELECT team, name, posi, score
+248        	FROM sql.kbl1 WHERE team IN ('동양');
+249        	SELECT * FROM sql.score;
+250        RUN;
+NOTE: PROC SQL 
+
+NOTE: 2 row(s) inserted into sql.score.
+NOTE: PROC SQL statement used.
+251
+252        /* ex 5.14 */
+253        PROC SQL;
+254        	INSERT INTO sql.score
+255        	SET team='나래', name='윌리포드', posi='C', score=31;
+256        	SELECT * FROM sql.score;
+257        RUN;
+NOTE: PROC SQL 
+
+NOTE: 1 row(s) inserted into sql.score.
+NOTE: PROC SQL statement used.
+258
+259        /* ex 5.15 */
+260        PROC SQL;
+261        	INSERT INTO sql.score
+262        	VALUES ('기아', '김유택', 'F', 8)
+263        	VALUES ('기아', '김영만', 'F', 12);
+264        	SELECT * FROM sql.score;
+265        RUN;
+NOTE: PROC SQL 
+
+NOTE: 2 row(s) inserted into sql.score.
+NOTE: PROC SQL statement used.
+266
+267        /* ex 5.16 */
+268        PROC SQL;
+269        	CREATE TABLE sql.score AS
+270        	SELECT team, name, posi, score
+271        	FROM sql.kbl1
+272        	WHERE posi='G';
+273        	SELECT * FROM sql.score;
+274        RUN;
+NOTE: PROC SQL 
+
+NOTE: Table SQL.SCORE created.
+NOTE: PROC SQL statement used.
+275
+276        PROC SQL;
+277        	UPDATE sql.score
+278        	SET score=score*1.5;
+279        	SELECT * FROM sql.score;
+280        RUN;
+NOTE: PROC SQL 
+
+NOTE: 5 row(s) updated in sql.score.
+NOTE: PROC SQL statement used.
+281
+282        /* ex 5.17 */
+283        PROC SQL;
+284        	CREATE TABLE sql.score AS
+285        	SELECT team, name, posi, score
+286        	FROM sql.kbl1
+287        	WHERE posi='G';
+288        	SELECT * FROM sql.score;
+289        RUN;
+NOTE: PROC SQL 
+
+NOTE: Table SQL.SCORE created.
+NOTE: PROC SQL statement used.
+290
+291        PROC SQL;
+292        	UPDATE sql.score SET score=score+5 WHERE team IN ('동양');
+293        	UPDATE sql.score SET score=score-5 WHERE team IN ('나래');
+294        	SELECT * FROM sql.score;
+295        RUN;
+NOTE: PROC SQL 
+
+NOTE: 1 row(s) updated in sql.score.
+NOTE: 2 row(s) updated in sql.score.
+NOTE: PROC SQL statement used.
+296
+297        /* p. 142 */
+298        PROC SQL;
+299        	CREATE TABLE sql.score AS
+300        	SELECT team, name, posi, score
+301        	FROM sql.kbl1
+302        	WHERE posi='G';
+303        	SELECT * FROM sql.score;
+304        RUN;
+NOTE: PROC SQL 
+
+NOTE: Table SQL.SCORE created.
+NOTE: PROC SQL statement used.
+305        PROC SQL;
+306        	UPDATE sql.score
+307        	SET score=score+
+308        	CASE WHEN team IN ('동양') THEN 5
+309            	WHEN team IN ('나래') THEN -5
+310            	ELSE 0
+311        	END;
+312        	SELECT * FROM sql.score;
+313        RUN;
+NOTE: PROC SQL 
+
+NOTE: 5 row(s) updated in sql.score.
+NOTE: PROC SQL statement used.
+314
+315        /* ex 5.18 */
+316        PROC SQL;
+317        	ALTER TABLE sql.kbl1
+318        	ADD pof num LABEL='자유투 성공률' FORMAT 6.2;
+319        	SELECT team, name, posi, score, pof
+320        	FROM sql.kbl1
+321        	WHERE posi='G';
+322        RUN;
+NOTE: PROC SQL 
+
+NOTE: Table sql.kbl1 altered.
+NOTE: PROC SQL statement used.
+323        PROC SQL;
+324        	UPDATE sql.kbl1
+325        	SET pof=(freeth/freetry)*100;
+326        	SELECT team, name, posi, score, pof
+327        	FROM sql.kbl1
+328        	WHERE posi='G';
+329        RUN;
+NOTE: PROC SQL 
+
+NOTE: 12 row(s) updated in sql.kbl1.
+NOTE: PROC SQL statement used.
+330
+331
+332        /* ex 5.19 */
+333        PROC SQL;
+334        	CREATE VIEW sql.view1 AS
+335        	SELECT team LABEL=' 구단',
+336        	COUNT(team) AS number LABEL='선수 수',
+337        	SUM(score) AS tot LABEL='총득점',
+338        	AVG(score) AS aos FORMAT=5.2 LABEL='평균득점'
+339        	FROM sql.kbl1
+340        	GROUP BY team;
+341        	SELECT * FROM sql.view1;
+342        RUN;
+NOTE: PROC SQL 
+
+NOTE: View sql.view1 created.
+NOTE: PROC SQL statement used.
+343
+344        /* p. 146 */
+345        PROC SQL;
+346        	DESCRIBE VIEW sql.view1;
+347        RUN;
+NOTE: PROC SQL 
+
+NOTE: SQL view SQL.VIEW1 is defined as:
+ SELECT team LABEL=' 구단',
+ 	COUNT(team) AS number LABEL='선수 수',
+ 	SUM(score) AS tot LABEL='총득점',
+ 	AVG(score) AS aos FORMAT=5.2 LABEL='평균득점'
+ 	FROM sql.kbl1
+ 	GROUP BY team;
+NOTE: PROC SQL statement used.
+348        PROC SQL;
+349        	DESCRIBE TABLE sql.kbl1;
+350        RUN;
+NOTE: PROC SQL 
+
+NOTE: SQL table SQL.KBL1 was created like:
+create table SQL.KBL1
+ (
+ team char(8),
+ name char(12),
+ posi char(8),
+ backn num,
+ score num,
+ freeth num,
+ freetry num,
+ reb num,
+ assist num,
+ foul num,
+ time num,
+ pof num format=6.2 label='자유투 성공률'
+ );
+NOTE: PROC SQL statement used.
+351
+352        /* p. 147 */
+353        PROC MEANS DATA=sql.view1 MAXDEC=2;
+354        	VAR tot aos;
+355        RUN;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+356
