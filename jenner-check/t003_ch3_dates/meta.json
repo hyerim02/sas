@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_ch3_dates",
+  "source_file": "ch3_date/chapter3_date.sas",
+  "source_blob_sha": "8a47c44d031b67239802a90714b97b8e764f3285",
+  "source_commit": "2d0f10b",
+  "notes": "Chapter 3 date examples (informats, MDY, INTNX, formats); steps that read sales.dat or call TODAY() are not included."
+}

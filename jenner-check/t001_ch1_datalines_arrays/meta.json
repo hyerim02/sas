@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_ch1_datalines_arrays",
+  "source_file": "ch1_infile/chapter1.sas",
+  "source_blob_sha": "3b9e3a607b14a1efc51a6378716818630fa1df0a",
+  "source_commit": "2d0f10b",
+  "notes": "Chapter 1 examples that read inline CARDS data (delimiters, DSD, MISSOVER, RETAIN, arrays); the INFILE-to-file examples are not included."
+}

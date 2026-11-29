@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_ch3_strings",
+  "source_file": "ch3_str/chapter3_str.sas",
+  "source_blob_sha": "fb1fa0660fdea42f4e69e2eceff87a7db358f908",
+  "source_commit": "2d0f10b",
+  "notes": "Chapter 3 string examples (LENGTH, INPUT informats, concatenation, CALL VNAME); ex 3.6 is not included."
+}

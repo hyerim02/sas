@@ -1,0 +1,44 @@
+                                                   The Jenner System               10:03 Sunday, November 29, 2026     1
+
+                                          Obs    name         grade     score
+
+                                           1     HyunCheol    MIDDLE       7
+                                           2     YongChan     HIGH        10
+                                           3     MinHee       LOW          3
+
+
+                                                   The Jenner System               10:03 Sunday, November 29, 2026     2
+
+                                            Obs    lastname         name1
+
+                                             1     Longlastname1    John
+                                             2     Mc               Allister
+                                             3     Longlastname3    Jim
+
+
+                                                   The Jenner System               10:03 Sunday, November 29, 2026     3
+
+                                            Obs    lastname           name1
+
+                                             1     Longlastname1      John
+                                             2     Mc Allister  Mi    ke
+                                             3     Longlastname3      Jim
+
+
+                                                   The Jenner System               10:03 Sunday, November 29, 2026     4
+
+                                             Obs    lastname         name1
+
+                                              1     Longlastname1      John
+                                              2     Mc Allister      Mike
+                                              3     Longlastname3      Jim
+
+
+                                                   The Jenner System               10:03 Sunday, November 29, 2026     5
+
+                                             Obs    lastname         name1
+
+                                              1     Longlastname1    John
+                                              2     Mc Allister      Mike
+                                              3     Longlastname3    Jim
+
